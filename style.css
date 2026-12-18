@@ -318,3 +318,14 @@ body.theme-warm .about { background: var(--warm-bg); }
   .side-fx { width: 14vw; }
   .air-flow-down { left: 30px; right: 30px; }
 }
+
+/* Демо-маркировка и локальные значки управления. */
+.demo-label { display: inline-block; font-size: .85rem; font-weight: 700; margin-bottom: 12px; color: #333; }
+.demo-note { margin-top: 12px; color: #555; }
+.remote-symbol { font-style: normal; font-size: 1.25rem; line-height: 1; }
+button:focus-visible, a:focus-visible { outline: 2px solid #3279c8; outline-offset: 3px; }
+.products-grid { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .side-fx, .air-flow-down { display: none; }
+}

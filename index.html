@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FrostAir — климатические системы</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="images/ac-unit.svg" type="image/svg+xml">
 </head>
 <body class="theme-cold">
 
@@ -19,7 +20,7 @@
           <a href="#hero">Главная</a>
           <a href="#catalog">Каталог</a>
           <a href="#about">О нас</a>
-          <a href="#contacts" class="ac-header__cta">Заказать</a>
+          <a href="#contacts" class="ac-header__cta">Контакты</a>
         </nav>
 
         <div class="ac-header__controls">
@@ -47,8 +48,8 @@
           </button>
 
           <!-- на мобильном вместо бургер-меню — кнопка «Пульт», открывающая полноэкранную панель управления -->
-          <button class="ac-header__remote-trigger" id="remoteTrigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="remoteOverlay">
-            <i class="fa-solid fa-sliders"></i>
+          <button class="ac-header__remote-trigger" id="remoteTrigger" type="button" aria-label="Открыть пульт" aria-haspopup="dialog" aria-expanded="false" aria-controls="remoteOverlay">
+            <i class="remote-symbol" aria-hidden="true">☰</i>
             <span>Пульт</span>
           </button>
         </div>
@@ -71,6 +72,7 @@
     <div class="wrap">
       <!-- карточка с текстом — на переднем плане, не зависит от фоновых эффектов по бокам -->
       <div class="hero-content">
+        <p class="demo-label">Демонстрационный проект</p>
         <h1>Тишина, которую <br><span class="accent">чувствуешь кожей</span></h1>
         <p class="lead">Инверторные климат-системы держат нужную температуру точно до градуса и почти бесшумно — от летней жары до зимних морозов.</p>
         <div class="hero-actions">
@@ -83,6 +85,7 @@
   <section id="catalog" class="catalog">
     <div class="wrap">
       <h2>Каталог систем</h2>
+      <p class="demo-note">Демонстрационные модели и цены. Реальный заказ и продажа недоступны.</p>
       <div id="productsGrid" class="products-grid"></div>
     </div>
   </section>
@@ -91,8 +94,8 @@
     <div class="wrap about-grid">
       <div class="about-text">
         <h2>О нас</h2>
-        <p>Больше 15 лет подбираем, монтируем и обслуживаем климатические системы — от квартир до офисных комплексов. Знаем, как сделать так, чтобы кондиционер работал тихо, экономично и годами не требовал ремонта.</p>
-        <p>Собственная бригада монтажников, работаем только с сертифицированным оборудованием и даём гарантию на все работы.</p>
+        <p>Пример сайта компании по подбору, монтажу и обслуживанию климатических систем. Интерактивный кондиционер демонстрирует работу термостата и смену оформления.</p>
+        <p>Показатели ниже условные и приведены только для демонстрации интерфейса.</p>
       </div>
       <div class="about-stats">
         <div class="stat">
@@ -115,11 +118,11 @@
     <div class="wrap footer-grid">
       <div class="footer-contacts">
         <span>Телефон: не указан (демо)</span>
-        <span>info@frostair.example (демо)</span>
-        <p>г. Казань, ул. Демонстрационная, 10</p>
-        <p>Пн–Сб, 9:00–20:00</p>
+        <span>Email: не указан (демо)</span>
+        <p>Адрес: не указан (демо)</p>
+        <p>График: не указан (демо)</p>
       </div>
-      <p class="footer-copy">© <span id="year"></span> FrostAir — Технологии комфорта</p>
+      <p class="footer-copy">© <span id="year"></span> FrostAir — демонстрационный проект</p>
     </div>
   </footer>
 
@@ -128,7 +131,7 @@
     <div class="remote-overlay__backdrop" data-remote-close></div>
     <div class="remote-overlay__panel">
       <button class="remote-overlay__close" data-remote-close type="button" aria-label="Закрыть пульт">
-        <i class="fa-solid fa-xmark"></i>
+        <i class="remote-symbol" aria-hidden="true">×</i>
       </button>
 
       <span class="status-led" data-led aria-hidden="true"></span>
@@ -155,7 +158,7 @@
         <a href="#hero" data-remote-close>Главная</a>
         <a href="#catalog" data-remote-close>Каталог</a>
         <a href="#about" data-remote-close>О нас</a>
-        <a href="#contacts" class="ac-header__cta" data-remote-close>Заказать</a>
+        <a href="#contacts" class="ac-header__cta" data-remote-close>Контакты</a>
       </nav>
     </div>
   </div>

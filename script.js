@@ -1,15 +1,15 @@
 // Иконка кондиционера — собственная inline-SVG (без внешних источников,
 // поэтому не зависит от сторонних сайтов и не может «отвалиться»)
-function acUnitIconMarkup(accentColor) {
+function acUnitIconMarkup(accentColor, index) {
   return `
     <svg viewBox="0 0 320 180" style="color:${accentColor}" role="img" aria-label="Иконка кондиционера">
       <defs>
-        <linearGradient id="bodyGradient" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="bodyGradient-${index}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff"/>
           <stop offset="100%" stop-color="#e9edf0"/>
         </linearGradient>
       </defs>
-      <rect x="20" y="40" width="280" height="70" rx="18" fill="url(#bodyGradient)" stroke="#d4dadf" stroke-width="2"/>
+      <rect x="20" y="40" width="280" height="70" rx="18" fill="url(#bodyGradient-${index})" stroke="#d4dadf" stroke-width="2"/>
       <circle cx="270" cy="60" r="5" fill="currentColor" opacity="0.85"/>
       <rect x="40" y="58" width="56" height="20" rx="4" fill="#1c1c1c"/>
       <text x="68" y="73" font-family="monospace" font-size="12" fill="currentColor" text-anchor="middle">22°C</text>
@@ -77,16 +77,16 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: "Toshiba Haori (Fabric)", accent: "#ff7043", price: "от 110 000 ₽" }
   ];
 
-  products.forEach(p => {
+  products.forEach((p, index) => {
     const card = document.createElement('div');
     card.className = 'product';
     card.innerHTML = `
-      <div class="product-icon">${acUnitIconMarkup(p.accent)}</div>
+      <div class="product-icon">${acUnitIconMarkup(p.accent, index)}</div>
       <div class="info">
         <h3>${p.name}</h3>
         <p class="price">${p.price}</p>
         <p style="font-size:0.9rem; color: #666; margin-bottom: 15px;">Премиальная инверторная система</p>
-        <a href="#contacts" class="btn">Заказать монтаж</a>
+        <a href="#contacts" class="btn">Контакты (демо)</a>
       </div>
     `;
     grid.appendChild(card);
@@ -192,23 +192,50 @@ document.addEventListener('DOMContentLoaded', () => {
     remoteOverlay.hidden = false;
     body.classList.add('remote-open');
     if (remoteTrigger) remoteTrigger.setAttribute('aria-expanded', 'true');
+    remoteOverlay.querySelector("button").focus();
   }
 
-  function closeRemote() {
+  function closeRemote(restoreFocus = true) {
     if (!remoteOverlay) return;
     remoteOverlay.hidden = true;
     body.classList.remove('remote-open');
-    if (remoteTrigger) remoteTrigger.setAttribute('aria-expanded', 'false');
+    if (remoteTrigger) {
+      remoteTrigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && remoteTrigger.getClientRects().length) remoteTrigger.focus();
+    }
   }
 
   if (remoteTrigger) remoteTrigger.addEventListener('click', openRemote);
   if (remoteOverlay) {
     remoteOverlay.querySelectorAll('[data-remote-close]').forEach(el => {
-      el.addEventListener('click', closeRemote);
+      el.addEventListener('click', () => {
+        if (el.matches('a[href^="#"]')) {
+          const section = document.querySelector(el.hash);
+          closeRemote(false);
+          if (section) {
+            section.setAttribute('tabindex', '-1');
+            section.focus({preventScroll: true});
+          }
+        } else closeRemote();
+      });
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && remoteOverlay && !remoteOverlay.hidden) closeRemote();
+    if (!remoteOverlay || remoteOverlay.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeRemote(); }
+    if (e.key === 'Tab') {
+      const items = Array.from(remoteOverlay.querySelectorAll('button, a[href]'));
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !remoteOverlay.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !remoteOverlay.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  matchMedia('(max-width: 860px)').addEventListener('change', event => {
+    if (!event.matches && remoteOverlay && !remoteOverlay.hidden) closeRemote(false);
   });
 
   // =========================================================
@@ -274,6 +301,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let rafId = 0;
   let lastTime = performance.now();
 
   function frame(now) {
@@ -351,8 +380,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
 
-  requestAnimationFrame(frame);
+  function syncMotion() {
+    if (motion.matches) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      fxEls.forEach(entry => entry.ctx.clearRect(0, 0, entry.el.clientWidth, entry.el.clientHeight));
+    } else if (!rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
 });
