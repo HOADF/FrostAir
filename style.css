@@ -329,3 +329,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #3279c8; outline-offs
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .side-fx, .air-flow-down { display: none; }
 }
+
+html { scroll-padding-top: 110px; }
+.btn, .ac-header__cta { color: #141414 !important; }
